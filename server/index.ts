@@ -162,6 +162,14 @@ app.get("/", (_req, res) => {
   res.send("RPS Arena Socket.IO server is running");
 });
 
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    ok: true,
+    status: "healthy",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 io.on("connection", (socket) => {
   let currentPlayerName: string | null = null;
 
